@@ -1,4 +1,11 @@
 {
+  "name": "javify",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
     "@googlemaps/google-maps-services-js": "^3.4.2",
     "better-sqlite3": "^12.10.0",
