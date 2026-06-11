@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javify 🚗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PANTALLA 1: BIENVENIDA -->
+  <div class="pantalla activa" id="pantalla-1">
+    <header>
+      <h1>🚗 Javify</h1>
+      <p>El taxi de confianza de tus amigos</p>
+    </header>
+    <div class="contenido-centro">
+      <button onclick="irA('pantalla-2')">Empezar viaje</button>
+      <button class="btn-secundario" onclick="irA('pantalla-4')">Ver reseñas</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: CALCULADORA -->
+  <div class="pantalla" id="pantalla-2">
+    <header>
+      <h1>🚗 Javify</h1>
+      <p>¿A dónde vamos?</p>
+    </header>
+    <div class="contenido">
+      <section>
+        <h2>Calcula tu trayecto</h2>
+        <input type="text" id="origen" placeholder="Origen (ej: Calle Mayor, Madrid)">
+        <input type="text" id="destino" placeholder="Destino (ej: Aeropuerto T4)">
+        <button onclick="calcularPrecio()">Calcular precio</button>
+        <div id="resultado-precio"></div>
+        <button class="btn-secundario" style="margin-top:12px" onclick="irA('pantalla-3')">He terminado el viaje ✅</button>
+        <button class="btn-volver" onclick="irA('pantalla-1')">← Volver</button>
+      </section>
+    </div>
+  </div>
+
+  <!-- PANTALLA 3: VALORACION -->
+  <div class="pantalla" id="pantalla-3">
+    <header>
+      <h1>🚗 Javify</h1>
+      <p>¿Cómo fue el viaje?</p>
+    </header>
+    <div class="contenido">
+      <section>
+        <h2>Valora a Javi</h2>
+        <input type="text" id="nombre" placeholder="Tu nombre">
+        <div id="estrellas">
+          <span onclick="seleccionarEstrella(1)">⭐</span>
+          <span onclick="seleccionarEstrella(2)">⭐</span>
+          <span onclick="seleccionarEstrella(3)">⭐</span>
+          <span onclick="seleccionarEstrella(4)">⭐</span>
+          <span onclick="seleccionarEstrella(5)">⭐</span>
+        </div>
+        <textarea id="comentario" placeholder="Cuéntanos tu experiencia..."></textarea>
+        <button onclick="enviarValoracion()">Enviar valoración</button>
+        <button class="btn-volver" onclick="irA('pantalla-1')">← Volver al inicio</button>
+      </section>
+    </div>
+  </div>
+
+  <!-- PANTALLA 4: RESEÑAS -->
+  <div class="pantalla" id="pantalla-4">
+    <header>
+      <h1>🚗 Javify</h1>
+      <p>El taxi de confianza de tus amigos</p>
+    </header>
+    <div class="contenido">
+      <section>
+        <h2>Lo que dicen de Javi</h2>
+        <div id="lista-resenas"></div>
+        <button class="btn-volver" onclick="irA('pantalla-1')">← Volver al inicio</button>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBz5KfVpfZ7BjogqnmMfSCqZ9aVN6kUkFw&libraries=places&language=es"></script>
+  <script src="app.js"></script>
+    
+</body>
+</html>

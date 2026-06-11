@@ -1,0 +1,184 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* PANTALLAS */
+.pantalla {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.pantalla.activa {
+  display: flex;
+}
+
+header {
+  background: #f7c948;
+  color: #0f0f0f;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+header p {
+  font-size: 1.1rem;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+/* PANTALLA 1 - CENTRO */
+.contenido-centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 20px;
+}
+
+.contenido-centro button {
+  width: 280px;
+}
+
+/* PANTALLAS 2, 3 Y 4 */
+.contenido {
+  max-width: 600px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 30px;
+  background: #1a1a1a;
+  border-radius: 16px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #f7c948;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #666;
+}
+
+textarea {
+  height: 100px;
+  resize: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #f7c948;
+  color: #0f0f0f;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: #f7c948;
+  border: 2px solid #f7c948;
+  margin-top: 12px;
+}
+
+.btn-secundario:hover {
+  background: #f7c948;
+  color: #0f0f0f;
+  opacity: 1;
+}
+
+.btn-volver {
+  background: transparent;
+  color: #666;
+  border: none;
+  margin-top: 12px;
+  font-weight: 400;
+}
+
+.btn-volver:hover {
+  color: #fff;
+  opacity: 1;
+}
+
+#estrellas {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+#estrellas span {
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+
+#estrellas span.activa {
+  opacity: 1;
+}
+
+#resultado-precio {
+  margin-top: 16px;
+  padding: 16px;
+  background: #2a2a2a;
+  border-radius: 8px;
+  display: none;
+}
+
+.resena-card {
+  background: #2a2a2a;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.resena-card .nombre {
+  font-weight: 700;
+  color: #f7c948;
+}
+
+.resena-card .estrellas {
+  margin: 4px 0;
+}
+
+.resena-card .comentario {
+  color: #ccc;
+  font-size: 0.95rem;
+}
