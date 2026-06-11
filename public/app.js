@@ -56,6 +56,7 @@ async function calcularPrecio() {
 
   const resultado = document.getElementById('resultado-precio');
   resultado.style.display = 'block';
+  document.getElementById('btn-terminar').style.display = 'block';
   resultado.innerHTML = 'Calculando...';
 
   try {
@@ -66,8 +67,43 @@ async function calcularPrecio() {
       <p>📏 Distancia: ${data.distancia}</p>
       <p>⏱️ Tiempo estimado: ${data.duracion}</p>
       <p>💶 Precio estimado en taxi: <strong>${data.precio}€</strong></p>
-      <p style="color:#f7c948; margin-top:8px">🚗 Con Javi: <strong>GRATIS</strong> (por ahora...)</p>
+      <p style="color:#f7c948; margin-top:8px">🚗 Con Javi: <strong>GRATIS</strong> (Piensa en darle una propina al conductor...)</p>
     `;
+
+    const mapaDiv = document.getElementById('mapa');
+    mapaDiv.style.display = 'block';
+
+    const map = new google.maps.Map(mapaDiv, {
+      zoom: 12,
+      styles: [
+        { elementType: 'geometry', stylers: [{ color: '#1a1a1a' }] },
+        { elementType: 'labels.text.fill', stylers: [{ color: '#f7c948' }] },
+        { elementType: 'labels.text.stroke', stylers: [{ color: '#1a1a1a' }] },
+        { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a2a2a' }] },
+        { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#333' }] },
+        { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0f0f0f' }] }
+      ]
+    });
+
+    const directionsService = new google.maps.DirectionsService();
+    const directionsRenderer = new google.maps.DirectionsRenderer({
+      map,
+      polylineOptions: {
+        strokeColor: '#f7c948',
+        strokeWeight: 4
+      }
+    });
+
+    directionsService.route({
+      origin: origen,
+      destination: destino,
+      travelMode: google.maps.TravelMode.DRIVING
+    }, (result, status) => {
+      if (status === 'OK') {
+        directionsRenderer.setDirections(result);
+      }
+    });
+
   } catch (e) {
     resultado.innerHTML = 'Error calculando el precio. Inténtalo de nuevo.';
   }

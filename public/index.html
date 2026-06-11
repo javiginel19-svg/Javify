@@ -33,7 +33,8 @@
         <input type="text" id="destino" placeholder="Destino (ej: Aeropuerto T4)">
         <button onclick="calcularPrecio()">Calcular precio</button>
         <div id="resultado-precio"></div>
-        <button class="btn-secundario" style="margin-top:12px" onclick="irA('pantalla-3')">He terminado el viaje ✅</button>
+        <div id="mapa" style="display:none; height:300px; border-radius:12px; margin-top:16px;"></div>
+        <button class="btn-secundario" id="btn-terminar" style="display:none; margin-top:12px" onclick="irA('pantalla-3')">He terminado el viaje ✅</button>
         <button class="btn-volver" onclick="irA('pantalla-1')">← Volver</button>
       </section>
     </div>
