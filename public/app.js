@@ -72,6 +72,7 @@ async function calcularPrecio() {
 
     const mapaDiv = document.getElementById('mapa');
     mapaDiv.style.display = 'block';
+    document.getElementById('detalles-conductor').style.display = 'block';
 
     const map = new google.maps.Map(mapaDiv, {
       zoom: 12,
